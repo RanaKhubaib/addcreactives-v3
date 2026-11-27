@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f7fb;
+  --bg-elevated: #ffffff;
+  --bg-navy: #163e73;
+  --bg-obsidian: #0a0f1c;
+
+  --text-primary: #0a0f1c;
+  --text-secondary: #435069;
+  --text-muted: #6a7891;
+
+  --brand-navy: #163e73;
+  --brand-royal: #0b4da2;
+  --brand-periwinkle: #5b7fc0;
+  --brand-tint: #e8eff9;
+
+  --border-subtle: rgba(10, 15, 28, 0.09);
+  --border-strong: rgba(22, 62, 115, 0.22);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-border: rgba(22, 62, 115, 0.12);
+}
+
+.dark {
+  --bg-primary: #0a0f1c;
+  --bg-secondary: #10182b;
+  --bg-elevated: #14213a;
+  --bg-navy: #163e73;
+  --bg-obsidian: #060913;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b8c7e0;
+  --text-muted: #8396b8;
+
+  --brand-navy: #163e73;
+  --brand-royal: #5b7fc0;
+  --brand-periwinkle: #85a3d6;
+  --brand-tint: #1b2e4f;
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(91, 127, 192, 0.34);
+  --surface-glass: rgba(16, 24, 43, 0.76);
+  --surface-glass-border: rgba(91, 127, 192, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid #0b4da2;
+  outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: #5b7fc0;
+}
+
+/* Skip to content accessibility link */
+.skip-to-content {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 1000;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  background: #0b4da2;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+}
+
+/* Signature Letterhead Diagonal Stripe Pattern */
+.bg-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(11, 77, 162, 0.08) 0px,
+    rgba(11, 77, 162, 0.08) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+}
+
+.bg-diagonal-stripes-light {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.1) 0px,
+    rgba(255, 255, 255, 0.1) 2px,
+    transparent 2px,
+    transparent 18px
+  );
+}
+
+/* Link underline sweep */
+.link-sweep {
+  position: relative;
+  display: inline-block;
+}
+
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Infinite marquee keyframe */
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-scroll-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-scroll-right 38s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-duration: 72s;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+@keyframes border-orbit {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient-border {
+  background-size: 220% 220%;
+  animation: border-orbit 6s ease infinite;
+}
+
+/* Brand pulse micro-icon (pure CSS replacement for the old Lottie ring) */
+@keyframes brand-pulse-ring {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes brand-pulse-core {
+  0%,
+  100% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-brand-pulse-ring {
+  animation: brand-pulse-ring 2s cubic-bezier(0.16, 1, 0.3, 1) 2 both;
+}
+
+.animate-brand-pulse-core {
+  animation: brand-pulse-core 2s ease-in-out 2 both;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-spin-slow,
+  .animated-gradient-border,
+  .animate-brand-pulse-ring,
+  .animate-brand-pulse-core {
+    animation: none !important;
+  }
+}
