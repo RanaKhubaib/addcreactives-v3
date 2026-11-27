@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
-import { useSound } from "@/hooks/useSound";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -24,7 +23,6 @@ interface CommandPaletteProps {
 
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const router = useRouter();
-  const { playClick } = useSound();
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -41,7 +39,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   }, [open, onOpenChange]);
 
   const navigate = (href: string, external = false) => {
-    playClick();
     onOpenChange(false);
     setSearch("");
     if (external) {

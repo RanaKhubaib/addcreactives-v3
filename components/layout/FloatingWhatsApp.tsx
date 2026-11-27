@@ -4,11 +4,9 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
-import { useSound } from "@/hooks/useSound";
 
 export function FloatingWhatsApp() {
   const [hovered, setHovered] = useState(false);
-  const { playClick } = useSound();
 
   return (
     <div className="fixed right-4 bottom-5 sm:right-6 sm:bottom-6 z-[88] flex items-center gap-3">
@@ -34,7 +32,6 @@ export function FloatingWhatsApp() {
         rel="noopener noreferrer"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onClick={() => playClick()}
         aria-label="Chat with ADD Creatives on WhatsApp"
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#0B4DA2] text-white shadow-[0_14px_34px_-6px_rgba(11,77,162,0.65)] hover:bg-[#163E73] transition-colors"
       >

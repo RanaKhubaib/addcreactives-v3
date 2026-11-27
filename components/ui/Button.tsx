@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { Magnetic } from "@/components/effects/Magnetic";
-import { useSound } from "@/hooks/useSound";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "dark";
@@ -50,7 +49,6 @@ const sizeClasses: Record<Size, string> = {
 };
 
 export function Button(props: ButtonProps) {
-  const { playClick } = useSound();
   const variant = props.variant ?? "primary";
   const size = props.size ?? "md";
   const magnetic = props.magnetic ?? false;
@@ -113,7 +111,6 @@ export function Button(props: ButtonProps) {
           rel="noopener noreferrer"
           className={baseClass}
           onClick={(e) => {
-            playClick();
             onClick?.(e);
           }}
           {...anchorProps}
@@ -127,7 +124,6 @@ export function Button(props: ButtonProps) {
           href={href}
           className={baseClass}
           onClick={(e) => {
-            playClick();
             onClick?.(e);
           }}
           {...anchorProps}
@@ -162,7 +158,6 @@ export function Button(props: ButtonProps) {
         type={type}
         className={baseClass}
         onClick={(e) => {
-          playClick();
           onClick?.(e);
         }}
         {...buttonProps}

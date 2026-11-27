@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { useSound } from "@/hooks/useSound";
 
 export interface AccordionItemData {
   question: string;
@@ -18,7 +17,6 @@ interface AccordionProps {
 
 export function Accordion({ items, className }: AccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const { playClick } = useSound();
 
   return (
     <div className={cn("divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]", className)}>
@@ -30,7 +28,6 @@ export function Accordion({ items, className }: AccordionProps) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => {
-                playClick();
                 setOpenIndex(isOpen ? null : idx);
               }}
               className="group flex w-full items-start justify-between gap-6 text-left cursor-pointer"

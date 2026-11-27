@@ -9,7 +9,6 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { useToast } from "@/components/ui/Toast";
 import { services } from "@/data/services";
-import { useSound } from "@/hooks/useSound";
 import { cn } from "@/lib/utils";
 
 const STAGES = [
@@ -33,7 +32,6 @@ const TIMELINES = [
 
 export function ProjectPlannerSection() {
   const { pushToast } = useToast();
-  const { playClick, playSuccess } = useSound();
 
   const [step, setStep] = useState(1);
   const [selectedServices, setSelectedServices] = useState<string[]>([
@@ -53,7 +51,6 @@ export function ProjectPlannerSection() {
   const [submitted, setSubmitted] = useState(false);
 
   const toggleService = (title: string) => {
-    playClick();
     setSelectedServices((prev) =>
       prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
     );
@@ -106,7 +103,6 @@ export function ProjectPlannerSection() {
           description: json.error || "Please review your name and email address.",
         });
       } else {
-        playSuccess();
         setSubmitted(true);
         pushToast({
           tone: "success",
@@ -257,7 +253,6 @@ export function ProjectPlannerSection() {
                           key={item.id}
                           type="button"
                           onClick={() => {
-                            playClick();
                             setStage(item.id);
                           }}
                           className={cn(
@@ -299,7 +294,6 @@ export function ProjectPlannerSection() {
                           key={b}
                           type="button"
                           onClick={() => {
-                            playClick();
                             setBudget(b);
                           }}
                           className={cn(
@@ -325,7 +319,6 @@ export function ProjectPlannerSection() {
                           key={t}
                           type="button"
                           onClick={() => {
-                            playClick();
                             setTimeline(t);
                           }}
                           className={cn(
@@ -461,7 +454,6 @@ export function ProjectPlannerSection() {
                 type="button"
                 disabled={step === 1}
                 onClick={() => {
-                  playClick();
                   setStep((s) => Math.max(1, s - 1));
                 }}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
@@ -483,7 +475,6 @@ export function ProjectPlannerSection() {
                       });
                       return;
                     }
-                    playClick();
                     setStep((s) => Math.min(4, s + 1));
                   }}
                 >

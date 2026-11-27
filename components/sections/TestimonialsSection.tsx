@@ -8,11 +8,9 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/data/site-config";
 import { testimonials } from "@/data/testimonials";
-import { useSound } from "@/hooks/useSound";
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const { playClick } = useSound();
 
   if (!siteConfig.flags.SHOW_TESTIMONIALS) {
     return null;
@@ -22,12 +20,10 @@ export function TestimonialsSection() {
   const current = testimonials[activeIndex];
 
   const prev = () => {
-    playClick();
     setActiveIndex((i) => (i - 1 + total) % total);
   };
 
   const next = () => {
-    playClick();
     setActiveIndex((i) => (i + 1) % total);
   };
 
@@ -98,7 +94,6 @@ export function TestimonialsSection() {
                 type="button"
                 aria-label={`View quote ${idx + 1}`}
                 onClick={() => {
-                  playClick();
                   setActiveIndex(idx);
                 }}
                 className={`h-2 rounded-full transition-all cursor-pointer ${

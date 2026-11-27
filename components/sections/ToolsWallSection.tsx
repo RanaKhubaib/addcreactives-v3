@@ -5,7 +5,6 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { ToolLogo } from "@/components/ui/ToolLogo";
 import { toolsWall, type ToolItem } from "@/data/tools";
-import { useSound } from "@/hooks/useSound";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES: Array<"All" | ToolItem["category"]> = [
@@ -19,7 +18,6 @@ const CATEGORIES: Array<"All" | ToolItem["category"]> = [
 export function ToolsWallSection() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | ToolItem["category"]>("All");
   const [hoveredTool, setHoveredTool] = useState<ToolItem | null>(null);
-  const { playClick } = useSound();
 
   const items =
     selectedCategory === "All"
@@ -43,7 +41,6 @@ export function ToolsWallSection() {
                 key={cat}
                 type="button"
                 onClick={() => {
-                  playClick();
                   setSelectedCategory(cat);
                 }}
                 className={cn(

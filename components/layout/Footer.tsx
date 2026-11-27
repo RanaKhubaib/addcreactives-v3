@@ -9,7 +9,6 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useToast } from "@/components/ui/Toast";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
-import { useSound } from "@/hooks/useSound";
 
 function LahoreLocalClock() {
   const [timeStr, setTimeStr] = useState<string>("");
@@ -45,7 +44,6 @@ function LahoreLocalClock() {
 
 export function Footer() {
   const { pushToast } = useToast();
-  const { playSuccess, playClick } = useSound();
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -75,7 +73,6 @@ export function Footer() {
           description: json.error || "Please enter a valid email address.",
         });
       } else {
-        playSuccess();
         setSubscribed(true);
         setEmail("");
         pushToast({
@@ -96,7 +93,6 @@ export function Footer() {
   };
 
   const scrollToTop = () => {
-    playClick();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

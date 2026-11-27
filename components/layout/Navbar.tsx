@@ -24,7 +24,6 @@ import { Button } from "@/components/ui/Button";
 import { services, type ServiceItem } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
-import { SoundToggle } from "./SoundToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 const serviceIconMap: Record<ServiceItem["iconName"], typeof Code2> = {
@@ -487,7 +486,6 @@ export function Navbar() {
 
             <ThemeToggle />
 
-            <SoundToggle />
 
             <div className="hidden md:block pl-1">
               <Button href="/contact" variant="primary" size="sm" magnetic>

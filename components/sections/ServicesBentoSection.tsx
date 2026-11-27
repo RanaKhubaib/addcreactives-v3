@@ -19,7 +19,6 @@ import { TiltSpotlightCard } from "@/components/effects/TiltCard";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { services, type ServiceCategory, type ServiceItem } from "@/data/services";
-import { useSound } from "@/hooks/useSound";
 import { cn } from "@/lib/utils";
 
 const iconMap: Record<ServiceItem["iconName"], typeof Code2> = {
@@ -41,7 +40,6 @@ const FILTERS: Array<{ id: "all" | ServiceCategory; label: string }> = [
 
 export function ServicesBentoSection({ showHeader = true }: { showHeader?: boolean }) {
   const [activeFilter, setActiveFilter] = useState<"all" | ServiceCategory>("all");
-  const { playClick } = useSound();
 
   const visibleServices =
     activeFilter === "all"
@@ -81,7 +79,6 @@ export function ServicesBentoSection({ showHeader = true }: { showHeader?: boole
                 type="button"
                 aria-selected={active}
                 onClick={() => {
-                  playClick();
                   setActiveFilter(tab.id);
                 }}
                 className={cn(

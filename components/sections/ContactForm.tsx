@@ -9,7 +9,6 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { services } from "@/data/services";
-import { useSound } from "@/hooks/useSound";
 import {
   contactPayloadSchema,
   type ContactFormInput,
@@ -34,7 +33,6 @@ const TIMELINE_OPTIONS = [
 export function ContactForm() {
   const searchParams = useSearchParams();
   const { pushToast } = useToast();
-  const { playClick, playSuccess } = useSound();
   const [submitted, setSubmitted] = useState(false);
 
   const {
@@ -96,7 +94,6 @@ export function ContactForm() {
   }, [searchParams, setValue]);
 
   const toggleService = (title: string) => {
-    playClick();
     const current = selectedServices || [];
     const next = current.includes(title)
       ? current.filter((item) => item !== title)
@@ -122,7 +119,6 @@ export function ContactForm() {
         return;
       }
 
-      playSuccess();
       setSubmitted(true);
       pushToast({
         tone: "success",

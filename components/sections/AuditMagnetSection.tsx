@@ -8,11 +8,9 @@ import { BrandPulseIcon } from "@/components/effects/BrandPulseIcon";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { useToast } from "@/components/ui/Toast";
-import { useSound } from "@/hooks/useSound";
 
 export function AuditMagnetSection() {
   const { pushToast } = useToast();
-  const { playSuccess } = useSound();
 
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [email, setEmail] = useState("");
@@ -49,7 +47,6 @@ export function AuditMagnetSection() {
           description: json.error || "Please enter a valid domain and email address.",
         });
       } else {
-        playSuccess();
         setPhase("done");
         pushToast({
           tone: "success",

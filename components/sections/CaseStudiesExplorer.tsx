@@ -7,7 +7,6 @@ import { ArrowUpRight } from "lucide-react";
 import { TiltSpotlightCard } from "@/components/effects/TiltCard";
 import { Badge } from "@/components/ui/Badge";
 import { caseStudies, type CaseStudy } from "@/data/case-studies";
-import { useSound } from "@/hooks/useSound";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES: Array<"All" | CaseStudy["category"]> = [
@@ -19,7 +18,6 @@ const CATEGORIES: Array<"All" | CaseStudy["category"]> = [
 
 export function CaseStudiesExplorer() {
   const [filter, setFilter] = useState<"All" | CaseStudy["category"]>("All");
-  const { playClick } = useSound();
 
   const items =
     filter === "All" ? caseStudies : caseStudies.filter((c) => c.category === filter);
@@ -35,7 +33,6 @@ export function CaseStudiesExplorer() {
                 key={cat}
                 type="button"
                 onClick={() => {
-                  playClick();
                   setFilter(cat);
                 }}
                 className={cn(

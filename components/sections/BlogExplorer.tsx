@@ -6,13 +6,11 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, Clock, Search } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import type { BlogPostMeta } from "@/lib/blog";
-import { useSound } from "@/hooks/useSound";
 import { cn, formatDisplayDate } from "@/lib/utils";
 
 export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const { playClick } = useSound();
 
   const categories = useMemo(() => {
     const set = new Set<string>(["All"]);
@@ -51,7 +49,6 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
                 key={cat}
                 type="button"
                 onClick={() => {
-                  playClick();
                   setCategory(cat);
                 }}
                 className={cn(
